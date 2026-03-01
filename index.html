@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lead CRM Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="initDashboard()">
+
+    <div class="dashboard-container">
+        <div class="top-bar">
+            <h1>Lead CRM Dashboard</h1>
+            <button onclick="logout()">Logout</button>
+        </div>
+
+        <div class="stats">
+            <div class="card">
+                <h3>Total Leads</h3>
+                <p id="totalLeads">0</p>
+            </div>
+
+            <div class="card">
+                <h3>New</h3>
+                <p id="newLeads">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Contacted</h3>
+                <p id="contactedLeads">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Closed</h3>
+                <p id="closedLeads">0</p>
+            </div>
+        </div>
+
+        <h2>Add New Lead</h2>
+
+        <div class="form-row">
+            <input type="text" id="leadName" placeholder="Lead Name">
+            <input type="email" id="leadEmail" placeholder="Lead Email">
+
+            <select id="leadStatus">
+                <option value="New">New</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Closed">Closed</option>
+            </select>
+
+            <button onclick="addLead()">Add Lead</button>
+        </div>
+
+        <h2>Leads List</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="leadsTable"></tbody>
+        </table>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/leads.js"></script>
+</body>
+</html>
